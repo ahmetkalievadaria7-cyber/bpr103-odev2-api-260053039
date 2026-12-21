@@ -1,21 +1,182 @@
 [
-  { "id": 1, "ad": "Espresso", "kategori": "kahve", "fiyat": 70, "aciklama": "Yoğun ve kısa klasik kahve.", "vejetaryen": true, "stokta": true },
-  { "id": 2, "ad": "Americano", "kategori": "kahve", "fiyat": 85, "aciklama": "Sıcak su ile uzatılmış espresso.", "vejetaryen": true, "stokta": true },
-  { "id": 3, "ad": "Karamelli flat white", "kategori": "kahve", "fiyat": 115, "aciklama": "Kadifemsi süt ve karamel.", "vejetaryen": true, "stokta": true },
-  { "id": 4, "ad": "Vanilyalı cappuccino", "kategori": "kahve", "fiyat": 110, "aciklama": "Bol köpüklü, vanilya aromalı.", "vejetaryen": true, "stokta": true },
-  { "id": 5, "ad": "Lavantalı latte", "kategori": "kahve", "fiyat": 120, "aciklama": "Lavanta şuruplu yumuşak latte.", "vejetaryen": true, "stokta": true },
-  { "id": 6, "ad": "Akçaağaç şuruplu ice latte", "kategori": "kahve", "fiyat": 125, "aciklama": "Buzlu latte, akçaağaç şurubu ile.", "vejetaryen": true, "stokta": true },
-  { "id": 7, "ad": "Narenciye ve nane çayı", "kategori": "cay", "fiyat": 80, "aciklama": "Ferahlatıcı portakal ve nane.", "vejetaryen": true, "stokta": true },
-  { "id": 8, "ad": "Kakuleli ballı baharat çayı", "kategori": "cay", "fiyat": 90, "aciklama": "Kakule, tarçın ve bal.", "vejetaryen": true, "stokta": true },
-  { "id": 9, "ad": "Limonlu papatya çayı", "kategori": "cay", "fiyat": 80, "aciklama": "Sakinleştirici papatya ve limon.", "vejetaryen": true, "stokta": true },
-  { "id": 10, "ad": "Fıstık kremalı kruvasan", "kategori": "tatli", "fiyat": 140, "aciklama": "Antep fıstığı kremalı tereyağlı kruvasan.", "vejetaryen": true, "stokta": true },
-  { "id": 11, "ad": "Tuzlu karamelli cheesecake", "kategori": "tatli", "fiyat": 150, "aciklama": "Kremamsı cheesecake, tuzlu karamel sos.", "vejetaryen": true, "stokta": true },
-  { "id": 12, "ad": "Bitter çikolatalı tart", "kategori": "tatli", "fiyat": 135, "aciklama": "Yoğun bitter çikolata dolgulu tart.", "vejetaryen": true, "stokta": true },
-  { "id": 13, "ad": "Limonlu tart", "kategori": "tatli", "fiyat": 130, "aciklama": "Ekşi-tatlı limon kreması.", "vejetaryen": true, "stokta": false },
-  { "id": 14, "ad": "Baharatlı havuçlu kek", "kategori": "tatli", "fiyat": 125, "aciklama": "Tarçınlı, cevizli havuçlu kek.", "vejetaryen": true, "stokta": true },
-  { "id": 15, "ad": "Klasik tiramisu", "kategori": "tatli", "fiyat": 145, "aciklama": "Kahveli bisküvi ve mascarpone.", "vejetaryen": true, "stokta": true },
-  { "id": 16, "ad": "Jambonlu peynirli kruvasan", "kategori": "atistirmalik", "fiyat": 160, "aciklama": "Sıcak kruvasan, jambon ve peynir.", "vejetaryen": false, "stokta": true },
-  { "id": 17, "ad": "Tavuklu pestolu sandviç", "kategori": "atistirmalik", "fiyat": 175, "aciklama": "Izgara tavuk ve fesleğen pesto.", "vejetaryen": false, "stokta": true },
-  { "id": 18, "ad": "Pastırmalı ıspanaklı kiş", "kategori": "atistirmalik", "fiyat": 155, "aciklama": "Pastırma ve ıspanaklı tart.", "vejetaryen": false, "stokta": true },
-  { "id": 19, "ad": "Somonlu bagel", "kategori": "atistirmalik", "fiyat": 190, "aciklama": "Füme somon ve krem peynir.", "vejetaryen": false, "stokta": false }
+  {
+    "id": 1,
+    "ad": "Espresso",
+    "kategori": "kahve",
+    "fiyat": 70,
+    "aciklama": "Yoğun ve kısa klasik kahve.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 2,
+    "ad": "Americano",
+    "kategori": "kahve",
+    "fiyat": 85,
+    "aciklama": "Sıcak su ile uzatılmış espresso.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 3,
+    "ad": "Karamelli flat white",
+    "kategori": "kahve",
+    "fiyat": 115,
+    "aciklama": "Kadifemsi süt ve karamel.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 4,
+    "ad": "Vanilyalı cappuccino",
+    "kategori": "kahve",
+    "fiyat": 110,
+    "aciklama": "Bol köpüklü, vanilya aromalı.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 5,
+    "ad": "Lavantalı latte",
+    "kategori": "kahve",
+    "fiyat": 120,
+    "aciklama": "Lavanta şuruplu yumuşak latte.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 6,
+    "ad": "Akçaağaç şuruplu ice latte",
+    "kategori": "kahve",
+    "fiyat": 125,
+    "aciklama": "Buzlu latte, akçaağaç şurubu ile.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 7,
+    "ad": "Narenciye ve nane çayı",
+    "kategori": "cay",
+    "fiyat": 80,
+    "aciklama": "Ferahlatıcı portakal ve nane.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 8,
+    "ad": "Kakuleli ballı baharat çayı",
+    "kategori": "cay",
+    "fiyat": 90,
+    "aciklama": "Kakule, tarçın ve bal.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 9,
+    "ad": "Limonlu papatya çayı",
+    "kategori": "cay",
+    "fiyat": 80,
+    "aciklama": "Sakinleştirici papatya ve limon.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 10,
+    "ad": "Fıstık kremalı kruvasan",
+    "kategori": "tatli",
+    "fiyat": 140,
+    "aciklama": "Antep fıstığı kremalı tereyağlı kruvasan.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 11,
+    "ad": "Tuzlu karamelli cheesecake",
+    "kategori": "tatli",
+    "fiyat": 150,
+    "aciklama": "Kremamsı cheesecake, tuzlu karamel sos.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 12,
+    "ad": "Bitter çikolatalı tart",
+    "kategori": "tatli",
+    "fiyat": 135,
+    "aciklama": "Yoğun bitter çikolata dolgulu tart.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 13,
+    "ad": "Limonlu tart",
+    "kategori": "tatli",
+    "fiyat": 130,
+    "aciklama": "Ekşi-tatlı limon kreması.",
+    "vejetaryen": true,
+    "stokta": false
+  },
+  {
+    "id": 14,
+    "ad": "Baharatlı havuçlu kek",
+    "kategori": "tatli",
+    "fiyat": 125,
+    "aciklama": "Tarçınlı, cevizli havuçlu kek.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 15,
+    "ad": "Klasik tiramisu",
+    "kategori": "tatli",
+    "fiyat": 145,
+    "aciklama": "Kahveli bisküvi ve mascarpone.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 16,
+    "ad": "Jambonlu peynirli kruvasan",
+    "kategori": "atistirmalik",
+    "fiyat": 160,
+    "aciklama": "Sıcak kruvasan, jambon ve peynir.",
+    "vejetaryen": false,
+    "stokta": true
+  },
+  {
+    "id": 17,
+    "ad": "Tavuklu pestolu sandviç",
+    "kategori": "atistirmalik",
+    "fiyat": 175,
+    "aciklama": "Izgara tavuk ve fesleğen pesto.",
+    "vejetaryen": false,
+    "stokta": true
+  },
+  {
+    "id": 18,
+    "ad": "Pastırmalı ıspanaklı kiş",
+    "kategori": "atistirmalik",
+    "fiyat": 155,
+    "aciklama": "Pastırma ve ıspanaklı tart.",
+    "vejetaryen": false,
+    "stokta": true
+  },
+  {
+    "id": 19,
+    "ad": "Somonlu bagel",
+    "kategori": "atistirmalik",
+    "fiyat": 190,
+    "aciklama": "Füme somon ve krem peynir.",
+    "vejetaryen": false,
+    "stokta": false
+  },
+  {
+    "id": 20,
+    "ad": "Mocha",
+    "kategori": "kahve",
+    "fiyat": 115,
+    "aciklama": "Çikolatalı kahve.",
+    "vejetaryen": true,
+    "stokta": true
+  }
 ]
