@@ -1,7 +1,7 @@
 import express from "express";
-import { urunleriOku, urunleriYaz } from "./depo.js";
-import { KATEGORILER, urunDenetle } from "./denetim.js";
 import cors from "cors";
+import { urunleriOku, urunleriYaz, siparisleriOku, siparisleriYaz } from "./depo.js";
+import { KATEGORILER, urunDenetle, siparisDenetle } from "./denetim.js";
 const app = express();
 app.use(express.json());
 app.use(cors({
@@ -173,6 +173,108 @@ app.delete("/api/urunler/:id", async (istek, cevap) => {
         return cevap.status(404).json({ hata: "Ürün bulunamadı." });
     }
     await urunleriYaz(urunler.filter((u) => u.id !== id));
+    cevap.status(204).end();
+});
+const DURUMLAR = ["hazirlaniyor", "hazir", "teslim-edildi"];
+
+app.get("/api/siparisler", async (istek, cevap) => {
+    const { durum } = istek.query;
+    let siparisler = await siparisleriOku();
+    if (durum !== undefined) {
+        if (!DURUMLAR.includes(durum)) {
+            return cevap.status(400).json({ hata: "Geçersiz durum." });
+        }
+        siparisler = siparisler.filter((s) => s.durum === durum);
+    }
+    const kopya = [...siparisler];
+    cevap.json(kopya.sort((a, b) => b.id - a.id));
+});
+
+app.get("/api/siparisler/:id", async (istek, cevap) => {
+    const id = Number(istek.params.id);
+    if (!Number.isInteger(id)) {
+        return cevap.status(400).json({ hata: "Geçersiz sipariş numarası." });
+    }
+    const siparisler = await siparisleriOku();
+    const siparis = siparisler.find((s) => s.id === id);
+    if (siparis === undefined) {
+        return cevap.status(404).json({ hata: "Sipariş bulunamadı." });
+    }
+    cevap.json(siparis);
+});
+
+app.post("/api/siparisler", async (istek, cevap) => {
+    const govde = istek.body || {};
+    const urunler = await urunleriOku();
+    const hatalar = siparisDenetle(govde, urunler);
+    if (hatalar.length > 0) {
+        return cevap.status(400).json({ hata: "Sipariş geçersiz.", ayrintilar: hatalar });
+    }
+    const kalemler = govde.kalemler.map((kalem) => {
+        const urun = urunler.find((u) => u.id === kalem.urunId);
+        return {
+            urunId: urun.id,
+            ad: urun.ad,
+            adet: kalem.adet,
+            birimFiyat: urun.fiyat,
+            araToplam: urun.fiyat * kalem.adet
+        };
+    });
+    const toplam = kalemler.reduce((t, k) => t + k.araToplam, 0);
+    const siparisler = await siparisleriOku();
+    const enBuyukId = siparisler.reduce((e, s) => Math.max(e, s.id), 0);
+    const yeniSiparis = {
+        id: enBuyukId + 1,
+        masaNo: govde.masaNo,
+        kalemler: kalemler,
+        toplam: toplam,
+        durum: "hazirlaniyor",
+        olusturmaTarihi: new Date().toISOString()
+    };
+    await siparisleriYaz([...siparisler, yeniSiparis]);
+    cevap.status(201).json(yeniSiparis);
+});
+
+app.put("/api/siparisler/:id", async (istek, cevap) => {
+    const id = Number(istek.params.id);
+    if (!Number.isInteger(id)) {
+        return cevap.status(400).json({ hata: "Geçersiz sipariş numarası." });
+    }
+    const siparisler = await siparisleriOku();
+    const siparis = siparisler.find((s) => s.id === id);
+    if (siparis === undefined) {
+        return cevap.status(404).json({ hata: "Sipariş bulunamadı." });
+    }
+    const govde = istek.body || {};
+    if (siparis.durum === "teslim-edildi") {
+        return cevap.status(400).json({ hata: "Teslim edilmiş bir sipariş değiştirilemez." });
+    }
+    const sonraki = DURUMLAR[DURUMLAR.indexOf(siparis.durum) + 1];
+    if (govde.durum !== sonraki) {
+        if (siparis.durum === "hazirlaniyor") {
+            return cevap.status(400).json({ hata: "Hazırlanan bir sipariş önce hazır durumuna geçmeli." });
+        }
+        return cevap.status(400).json({ hata: "Hazır bir sipariş yalnızca teslim edildi durumuna geçebilir." });
+    }
+    const guncel = { ...siparis, durum: sonraki };
+    await siparisleriYaz(siparisler.map((s) => (s.id === id ? guncel : s)));
+    cevap.json(guncel);
+});
+
+app.delete("/api/siparisler/:id", async (istek, cevap) => {
+    const id = Number(istek.params.id);
+    if (!Number.isInteger(id)) {
+        return cevap.status(400).json({ hata: "Geçersiz sipariş numarası." });
+    }
+    const siparisler = await siparisleriOku();
+    const siparis = siparisler.find((s) => s.id === id);
+    if (siparis === undefined) {
+        return cevap.status(404).json({ hata: "Sipariş bulunamadı." });
+    }
+    if (siparis.durum !== "hazirlaniyor") {
+        return cevap.status(400).json({ hata: "Hazırlanmış bir sipariş iptal edilemez." });
+    }
+    await siparisleriYaz(siparisler.filter((s) => s.id !== id));
     cevap.status(204).end();
 });
 app.use((istek, cevap) => {

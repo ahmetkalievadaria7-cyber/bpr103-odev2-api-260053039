@@ -23,3 +23,39 @@ export function urunDenetle(govde) {
 
     return hatalar;
 }
+export function siparisDenetle(govde, urunler) {
+    const hatalar = [];
+
+    if (!Number.isInteger(govde.masaNo) || govde.masaNo < 1 || govde.masaNo > 30) {
+        hatalar.push("Masa numarası 1 ile 30 arasında bir tam sayı olmalı.");
+    }
+
+    if (!Array.isArray(govde.kalemler) || govde.kalemler.length === 0) {
+        hatalar.push("Sipariş en az bir kalem içermeli.");
+        return hatalar;
+    }
+
+    const gorulenler = [];
+    govde.kalemler.forEach((kalem, sira) => {
+        const no = sira + 1;
+        if (typeof kalem !== "object" || kalem === null) {
+            hatalar.push(`${no}. kalem: Geçersiz kalem.`);
+            return;
+        }
+        const urun = urunler.find((u) => u.id === kalem.urunId);
+        if (urun === undefined) {
+            hatalar.push(`${no}. kalem: Böyle bir ürün yok.`);
+        } else if (urun.stokta === false) {
+            hatalar.push(`${no}. kalem: Bu ürün şu an stokta yok.`);
+        }
+        if (!Number.isInteger(kalem.adet) || kalem.adet < 1 || kalem.adet > 10) {
+            hatalar.push(`${no}. kalem: Adet 1 ile 10 arasında bir tam sayı olmalı.`);
+        }
+        if (gorulenler.includes(kalem.urunId)) {
+            hatalar.push(`${no}. kalem: Bu ürün başka bir kalemde zaten var.`);
+        }
+        gorulenler.push(kalem.urunId);
+    });
+
+    return hatalar;
+}
